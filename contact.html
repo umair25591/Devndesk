@@ -1,23 +1,31 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="en" data-theme="dark">
 
 <head>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/logo.png" type="image/png">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <link rel="stylesheet" href="css/plugins/bootstrap-grid.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/plugins/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Lato:wght@300;400;700&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.2.0">
     <link rel="stylesheet" href="css/contact.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./css/bulb.css">
     <link rel="stylesheet" href="css/stars.css">
-    <title>Dev N Desk</title>
+    <title>Contact | Dev N Desk</title>
+    <meta name="description" content="Tell us about your project. Dev N Desk replies within one working day with next steps and a quote.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact | Dev N Desk">
+    <meta property="og:description" content="Tell us about your project. Dev N Desk replies within one working day with next steps and a quote.">
 
 </head>
 
@@ -95,7 +103,7 @@
                     <div class="mil-banner-content mil-center mil-up p-0">
                         <div class="container">
                             <ul class="mil-breadcrumbs mil-center mil-mb-60">
-                                <li><a href="home-1.html">Homepage</a></li>
+                                <li><a href="index.html">Homepage</a></li>
                                 <li><a href="contact.html">Contact</a></li>
                             </ul>
                             <div class="code-container">
@@ -112,48 +120,49 @@
             <!-- contact form -->
             <section id="contact">
                 <div class="container">
+                <form id="contactForm" action="send_email.php" method="post" novalidate>
 
                     <div class="first-row">
                         <div class="first-child">
-                            <input type="text" class="contactInput" placeholder="Enter Your Name" required>
+                            <input type="text" name="name" class="contactInput" placeholder="Enter Your Name" maxlength="100" required>
                         </div>
                         <div class="second-child">
-                            <input type="email" class="contactInput" placeholder="Enter Your Email" required>
+                            <input type="email" name="email" class="contactInput" placeholder="Enter Your Email" maxlength="150" required>
                         </div>
 
                     </div>
                     <div class="second-row">
                         <div class="first-child" id="intel-input-box">
-                            <input type="number" class="contactInput" id="phone-number"
+                            <input type="tel" name="phone" class="contactInput" id="phone-number"
                                 placeholder="Enter your phone number" required />
                         </div>
                         <div class="second-child">
-                            <select class="form-select serviceSelect" required>
-                                <option value="1" selected disabled> Choose Project Category</option>
-                                <option value="2">Web Development</option>
-                                <option value="3">Mobile App Development</option>
-                                <option value="4">iOS Development</option>
-                                <option value="5">Android Development</option>
-                                <option value="6">Desktop Application Development</option>
-                                <option value="">macOS Application Development</option>
-                                <option value="">Game Development</option>
-                                <option value="">Software Development</option>
-                                <option value="">API Development</option>
-                                <option value="">Database Development</option>
-                                <option value="">UI/UX Design</option>
-                                <option value="">SEO (Search Engine Optimization)</option>
-                                <option value="">Email Marketing Campaigns</option>
-                                <option value="">Web Analytics and Reporting</option>
-                                <option value="">Data Science and Machine Learning</option>
-                                <option value="">Blockchain Development</option>
-                                <option value="">IoT Application Development</option>
-                                <option value="">Graphic Design </option>
-                                <option value="">Video Editing</option>
-                                <option value="">Animations</option>
-                                <option value="">Virtual Assistant Services</option>
-                                <option value="">Email Management </option>
-                                <option value="">Social Media Management</option>
-                                <option value="">API Integration Project</option>
+                            <select name="project_category" class="form-select serviceSelect" required>
+                                <option value="" selected disabled>Choose Project Category</option>
+                                <option>Web Development</option>
+                                <option>Mobile App Development</option>
+                                <option>iOS Development</option>
+                                <option>Android Development</option>
+                                <option>Desktop Application Development</option>
+                                <option>macOS Application Development</option>
+                                <option>Game Development</option>
+                                <option>Software Development</option>
+                                <option>API Development</option>
+                                <option>Database Development</option>
+                                <option>UI/UX Design</option>
+                                <option>SEO (Search Engine Optimization)</option>
+                                <option>Email Marketing Campaigns</option>
+                                <option>Web Analytics and Reporting</option>
+                                <option>Data Science and Machine Learning</option>
+                                <option>Blockchain Development</option>
+                                <option>IoT Application Development</option>
+                                <option>Graphic Design</option>
+                                <option>Video Editing</option>
+                                <option>Animations</option>
+                                <option>Virtual Assistant Services</option>
+                                <option>Email Management</option>
+                                <option>Social Media Management</option>
+                                <option>API Integration Project</option>
                             </select>
                         </div>
                     </div>
@@ -173,7 +182,7 @@
                             <div class="idea-form__fill"></div>
                             <div class="idea-form__content">
                                 <label for="my-idea" class="idea-form__label">Idea</label>
-                                <textarea id="my-idea" class="idea-form__textarea" placeholder="My idea is…"></textarea>
+                                <textarea id="my-idea" name="project_details" class="idea-form__textarea" placeholder="My idea is…" maxlength="5000"></textarea>
                             </div>
                         </div>
                     </div>
@@ -186,7 +195,7 @@
                             </p>
                         </div>
                         <div class="second-child send-button">
-                            <button type="button" class="button-se" id="submitButton">
+                            <button type="submit" class="button-se" id="submitButton">
                                 <span id="sendSpan">SEND</span>
                                 <i class="fa fa-paper-plane fa-lg replace"></i>
                                 <i class="fa fa-paper-plane plane fa-lg hidden"></i>
@@ -194,130 +203,15 @@
                         </div>
                     </div>
 
+                    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
+                </form>
                 </div>
             </section>
             <!-- contact form end -->
 
-            <!-- footer -->
-            <footer>
-                <div class="grax_tm_section mil-dark" style="background: transparent !important;">
-                    <div class="grax_tm_copyright" style="background: linear-gradient(to bottom, transparent 180px, #000 180px) !important; position: relative;">
-                        <div class="my_wave" style="background: transparent !important;">
-                            <svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
-                                <defs></defs>
-                                <path id="wave_img" data-color="#000"
-                                    d="M 0 185.609 C 317.16666666666663 118.136 317.16666666666663 118.136 634.3333333333333 151.87 C 951.4999999999999 185.609 951.4999999999999 185.609 1268.6666666666665 116.402 C 1585.833333333333 47.195 1585.833333333333 47.195 1903 131.925 L 1903 507 L 0 507 Z"
-                                    fill="#000"></path>
-                            </svg>
-                        </div>
-                        <div class="container mil-p-120-60">
-                            <div class="row justify-content-between">
-                                <div class="col-md-4 col-lg-4 mil-mb-60">
-
-                                    <div class="mil-muted mil-logo mil-up mil-mb-30">Ashley.</div>
-
-                                    <p class="mil-light-soft mil-up mil-mb-30">Subscribe our newsletter:</p>
-
-                                    <form class="mil-subscribe-form mil-up">
-                                        <input type="text" placeholder="Enter our email">
-                                        <button type="submit"
-                                            class="mil-button mil-icon-button-sm mil-arrow-place"></button>
-                                    </form>
-
-                                </div>
-                                <div class="col-md-7 col-lg-6">
-                                    <div class="row justify-content-end">
-                                        <div class="col-md-6 col-lg-7">
-
-                                            <nav class="mil-footer-menu mil-mb-60">
-                                                <ul>
-                                                    <li class="mil-up mil-active">
-                                                        <a href="home-1.html">Home</a>
-                                                    </li>
-                                                    <li class="mil-up">
-                                                        <a href="portfolio-1.html">Portfolio</a>
-                                                    </li>
-                                                    <li class="mil-up">
-                                                        <a href="services.html">Services</a>
-                                                    </li>
-                                                    <li class="mil-up">
-                                                        <a href="contact.html">Contact</a>
-                                                    </li>
-                                                    <li class="mil-up">
-                                                        <a href="blog.html">Blog</a>
-                                                    </li>
-                                                </ul>
-                                            </nav>
-
-                                        </div>
-                                        <div class="col-md-6 col-lg-5">
-
-                                            <ul class="mil-menu-list mil-up mil-mb-60">
-                                                <li><a href="#." class="mil-light-soft">Privacy Policy</a></li>
-                                                <li><a href="#." class="mil-light-soft">Terms and conditions</a>
-                                                </li>
-                                                <li><a href="#." class="mil-light-soft">Cookie Policy</a></li>
-                                                <li><a href="#." class="mil-light-soft">Careers</a></li>
-                                            </ul>
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row justify-content-between flex-sm-row-reverse">
-                                <div class="col-md-7 col-lg-6">
-
-                                    <div class="row justify-content-between">
-
-                                        <div class="col-md-6 col-lg-5 mil-mb-60">
-
-                                            <h6 class="mil-muted mil-up mil-mb-30">Canada</h6>
-
-                                            <p class="mil-light-soft mil-up">71 South Los Carneros Road,
-                                                California <span class="mil-no-wrap">+51 174 705 812</span></p>
-
-                                        </div>
-                                        <div class="col-md-6 col-lg-5 mil-mb-60">
-
-                                            <h6 class="mil-muted mil-up mil-mb-30">Germany</h6>
-
-                                            <p class="mil-light-soft mil-up">Leehove 40, 2678 MC De Lier,
-                                                Netherlands <span class="mil-no-wrap">+31 174 705 811</span></p>
-
-                                        </div>
-                                    </div>
-
-                                </div>
-                                <div class="col-md-4 col-lg-6 mil-mb-60">
-
-                                    <div class="mil-vert-between">
-                                        <div class="mil-mb-30">
-                                            <ul class="mil-social-icons mil-up">
-                                                <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-facebook-f"></i> <!-- Facebook Icon -->
-                                                    </a></li>
-                                                <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-twitter"></i> <!-- Twitter Icon -->
-                                                    </a></li>
-                                                <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-instagram"></i> <!-- Instagram Icon -->
-                                                    </a></li>
-                                                <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-linkedin-in"></i> <!-- LinkedIn Icon -->
-                                                    </a></li>
-                                            </ul>
-                                        </div>
-                                        <p class="mil-light-soft mil-up">© Copyright 2023 - Mil. All Rights
-                                            Reserved.</p>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+            <!-- footer (components/footer.html) -->
+            <div id="footerPlaceholder"></div>
 
 
         </div>
@@ -327,250 +221,14 @@
 
     <script src="js/plugins/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
-    <script src="js/plugins/swup.min.js"></script>
-    <script src="js/plugins/swiper.min.js"></script>
-    <script src="js/plugins/fancybox.min.js"></script>
     <script src="js/plugins/gsap.min.js"></script>
     <script src="js/plugins/smooth-scroll.js"></script>
     <script src="js/plugins/ScrollTrigger.min.js"></script>
     <script src="js/plugins/ScrollTo.min.js"></script>
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/wavify.js"></script>
+    <script src="js/main.js?v=1.2.0"></script>
     <script src="js/contact.js"></script>
-    <script type="module" src="./js/bulb.js"></script>
+    <script type="module" src="./js/bulb.js?v=1.2.0"></script>
 </body>
 
 </html>
-<script>
-
-    // function generateStar(container) {
-    //     const star = document.createElement('div');
-    //     const size = Math.random() * 3 + 1;
-    //     star.classList.add('star');
-    //     star.style.width = `${size}px`;
-    //     star.style.height = `${size}px`;
-
-    //     const x = Math.random() * window.innerWidth;
-    //     const bodyHeight = document.body.scrollHeight;
-    //     const startY = bodyHeight;
-    //     const endY = -size;
-
-
-    //     star.style.left = `${x}px`;
-    //     star.style.transform = `translateY(${bodyHeight}px)`;
-
-    //     container.appendChild(star);
-
-    //     const duration = Math.random() * 15 + 15;
-    //     star.style.transition = `all ${duration}s linear`;
-
-    //     setTimeout(() => {
-    //         star.style.transform = `translateY(-${bodyHeight}px)`;
-    //     }, 10);
-
-    //     setTimeout(() => {
-    //         container.removeChild(star);
-    //     }, duration * 1000);
-    // }
-
-    // function generateStars(container, starCount) {
-    //     for (let i = 0; i < starCount; i++) {
-    //         generateStar(container);
-    //     }
-    // }
-
-    // // Continuously generate stars
-    // function startStarGeneration() {
-    //     const container = document.getElementById('stars-container');
-    //     setInterval(() => {
-    //         generateStars(container, 10);  // Generate 10 new stars every 200ms
-    //     }, 400);
-    // }
-
-    // startStarGeneration();  // Start generating stars when page loads
-
-    $(document).ready(function () {
-        $(".idea-form__btn").click(function () {
-            $(".idea-form__fill").css('width', '100%');
-        });
-    });
-
-    window.addEventListener("DOMContentLoaded", () => {
-        const ideaForm = new IdeaForm("#idea")
-    })
-
-    class IdeaForm {
-        /** Timeout function for submission */
-        timeout = 0
-
-        _idea = ""
-        get idea() {
-            return this._idea
-        }
-        set idea(value) {
-            this._idea = value
-
-            const submitBtn = this.form?.querySelector("[type=submit]")
-
-            if (submitBtn) {
-                submitBtn.disabled = value.length === 0
-            }
-        }
-
-        _expanded = false
-        get expanded() {
-            return this._expanded
-        }
-        set expanded(value) {
-            this._expanded = value
-            this.form?.setAttribute("data-expanded", `${value}`)
-        }
-
-        _state = SubmitState.Default
-        get state() {
-            return this._state
-        }
-        set state(value) {
-            this._state = value
-
-            const textarea = this.form?.querySelector("#my-idea")
-            const submitBtn = this.form?.querySelector("[type=submit]")
-
-            if (textarea) {
-                textarea.disabled = value !== SubmitState.Default
-            }
-            if (submitBtn) {
-                if (value === SubmitState.Sending) {
-                    submitBtn.textContent = Label.Sending
-                    submitBtn.disabled = true
-                } else if (value === SubmitState.Done) {
-                    submitBtn.textContent = Label.Sent
-                } else {
-                    submitBtn.textContent = Label.Submit
-                }
-            }
-        }
-        /**
-         * @param el
-         */
-        constructor(el) {
-            this.form = document.querySelector(el)
-            this.form?.addEventListener("click", this.toggle.bind(this))
-            this.form?.addEventListener("input", this.ideaUpdate.bind(this))
-            this.form?.addEventListener("submit", this.ideaSubmit.bind(this))
-            document.addEventListener("click", this.outsideToCollapse.bind(this))
-            document.addEventListener("keydown", this.escToCollapse.bind(this))
-        }
-        /**
-         * Click outside the form to collapse.
-         * @param e Click event
-         * */
-        // outsideToCollapse(e) {
-        //     if (this.state !== SubmitState.Default) return
-
-        //     let parent = e.target
-
-        //     while (parent !== null) {
-        //         if (parent === this.form) {
-        //             return
-        //         }
-        //         parent = parent.parentElement
-        //     }
-        //     this.expanded = false
-        // }
-        /**
-         * Hide the form by pressing Esc.
-         * @param e Keyboard event
-         * */
-        escToCollapse(e) {
-            if (e.code === "Escape" && this.state === SubmitState.Default) {
-                this.expanded = false
-            }
-        }
-        /**
-         * Show or hide the form.
-         * @param e Click event
-         * */
-        toggle(e) {
-            const button = e.target
-
-            if (button.hasAttribute("data-toggle")) {
-                this.expanded = !this.expanded
-
-                if (this.expanded) {
-                    const textarea = this.form?.querySelector("#my-idea")
-                    textarea?.focus()
-                }
-            }
-        }
-        /**
-         * Submit the idea content.
-         * @param e Submit event
-         * */
-        async ideaSubmit(e) {
-            e.preventDefault()
-
-            if (this.state !== SubmitState.Default) return
-
-            const delaySending = 1000
-            const delayDone = 600
-            const delayReset = 300
-
-            this.state = SubmitState.Sending
-
-            return await new Promise(resolve => {
-                // send
-                clearTimeout(this.timeout)
-                this.timeout = setTimeout(() => {
-                    resolve()
-                }, delaySending)
-            })
-                .then(async () => {
-                    // submitted
-                    this.state = SubmitState.Done
-
-                    return await new Promise(resolve => {
-                        clearTimeout(this.timeout)
-                        this.timeout = setTimeout(() => {
-                            resolve()
-                        }, delayDone)
-                    })
-                })
-                .then(() => {
-                    // collapse and reset
-                    this.expanded = false
-
-                    clearTimeout(this.timeout)
-                    this.timeout = setTimeout(() => {
-                        this.form?.reset()
-                        this.idea = ""
-                        this.state = SubmitState.Default
-                    }, delayReset)
-                })
-        }
-        /**
-         * Update the idea content internally.
-         * @param e Input event
-         * */
-        ideaUpdate(e) {
-            const textarea = e.target
-            this.idea = textarea.value
-        }
-    }
-    var Label
-
-        ; (function (Label) {
-            Label["Sending"] = "Sending…"
-            Label["Sent"] = "Sent"
-            Label["Submit"] = "Submit"
-        })(Label || (Label = {}))
-
-    var SubmitState
-
-        ; (function (SubmitState) {
-            SubmitState[(SubmitState["Default"] = 0)] = "Default"
-            SubmitState[(SubmitState["Sending"] = 1)] = "Sending"
-            SubmitState[(SubmitState["Done"] = 2)] = "Done"
-        })(SubmitState || (SubmitState = {}))
-
-</script>

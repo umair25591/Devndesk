@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="en" data-theme="dark">
 
 <head>
 
@@ -7,24 +7,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title>Dev N Desk</title>
+    <title>Dev N Desk | Full-Stack Development Partner</title>
+    <meta name="description" content="Dev N Desk designs, develops, maintains and scales web and mobile products. A team of 120+ experts across 40+ technologies.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dev N Desk | Full-Stack Development Partner">
+    <meta property="og:description" content="Design. Develop. Maintain. Scale. Your full-stack development partner.">
+    <link rel="icon" href="img/logo.png" type="image/png">
 
-    <link rel="stylesheet" href="css/plugins/bootstrap-grid.css?v=1.0.0">
-    <!-- <link rel="stylesheet" href="css/plugins/font-awesome.min.css?v=1.0.0"> -->
-    <link rel="stylesheet" href="css/plugins/swiper.min.css?v=1.0.0">
-    <link rel="stylesheet" href="css/plugins/fancybox.min.css?v=1.0.0">
-    <link rel="stylesheet" href="css/style-copy.css?v=1.0.0">
+    <link rel="stylesheet" href="css/plugins/bootstrap-grid.css?v=1.1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Raleway:wght@800&amp;family=Inter:wght@500&amp;family=Fira+Code:wght@300..700&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css?v=1.2.0">
+    <link rel="stylesheet" href="css/home-theme.css?v=1.1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="css/responsive.css?v=1.0.0">
-    <link rel="stylesheet" type="text/css" href="css/settings.css?v=1.0.0">
-    <link rel='stylesheet' href='css/revolution.addon.particles.css?v=1.0.0' type='text/css' media='all' />
-    <link rel='stylesheet' href='css/revolution.addon.beforeafter-copy.css?v=1.0.0' type='text/css' media='all' />
-    <link rel="stylesheet" href="css/floating_languages.css?v=1.0.0">
-    <link rel="stylesheet" href="css/bulb.css?v=1.0.0">
-    <link rel="stylesheet" href="css/footer_theme.css?v=1.0.0">
-    <link rel="stylesheet" href="css/carousel3d.css?v=1.0.0">
-    <link rel="stylesheet" href="css/proximity-type.css?v=1.0.0">
-    <link rel="stylesheet" href="css/glass-button.css?v=1.0.0">
+    <link rel="stylesheet" href="css/responsive.css?v=1.1.0">
+    <link rel="stylesheet" href="css/floating_languages.css?v=1.2.0">
+    <link rel="stylesheet" href="css/bulb.css?v=1.1.0">
+    <link rel="stylesheet" href="css/footer_theme.css?v=1.1.0">
+    <link rel="stylesheet" href="css/carousel3d.css?v=1.2.0">
+    <link rel="stylesheet" href="css/proximity-type.css?v=1.1.0">
+    <link rel="stylesheet" href="css/glass-button.css?v=1.1.0">
+    <link rel="stylesheet" href="css/home.css?v=1.2.0">
 
     <!-- three.js for the hero cubes background (js/hero-cubes.js) -->
     <script type="importmap">
@@ -35,119 +39,6 @@
     </script>
 
 </head>
-<style>
-    #app {
-        margin: 0;
-        width: 100vw;
-        height: 100vh;
-        background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0.5) 200%);
-    }
-
-    #app {
-        position: relative;
-        height: 100%;
-        font-family: "Montserrat", serif;
-    }
-
-    .hero {
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #webgl-canvas {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        overflow: hidden;
-        z-index: 1;
-    }
-
-    .canvaMainHeading {
-        position: relative;
-        z-index: 2;
-        font-size: 100px;
-        font-weight: 700;
-        color: white;
-        text-shadow: 0 0 35px rgba(0, 0, 0, 0.8),
-            0 0 20px rgba(0, 0, 0, 0.6),
-            0 0 30px rgba(0, 0, 0, 0.4),
-            0 0 40px rgba(0, 0, 0, 0.2);
-    }
-
-    /* hero: bright studio backdrop with black chrome cubes (js/hero-cubes.js) */
-    #home {
-        position: relative;
-        /* own stacking context: keeps the slider's z-indexes from leaking over the next section
-           (which relies on a backdrop-filter) while letting the text blend with the cubes */
-        z-index: 0;
-        background: radial-gradient(120% 90% at 50% 38%, #fbfbf9 0%, #e9e9e5 55%, #d6d6d1 100%);
-    }
-
-    #home .hero-cubes-gl {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        display: block;
-        z-index: 0;
-    }
-
-    #home.nogl .hero-cubes-gl {
-        display: none;
-    }
-
-    /* The slider sits above the canvas but must NOT create a stacking context, otherwise the
-       blend modes below can't "see" the cubes behind the text. */
-    #home .rev_slider_wrapper {
-        z-index: auto !important;
-        background: transparent !important;
-    }
-
-    #home .tp-revslider-slidesli {
-        z-index: auto !important;
-    }
-
-    /* DEVNDESK text: invert over the backdrop (dark on light, white over the black cubes) */
-    #home .tp-parallax-wrap:has(#slide-964-layer-1) {
-        mix-blend-mode: difference !important;
-    }
-
-    /* "Make a choice" button: its overlay blend washes out on a light backdrop */
-    #home .tp-parallax-wrap:has(#slide-964-layer-46) {
-        mix-blend-mode: normal !important;
-    }
-
-    /* let the cubes show through the slider's own slide background */
-    #home .tp-bgimg {
-        background: transparent !important;
-    }
-
-    /* footer: grey, with the animated wave as its top edge.
-       Variables are set on <footer> so they win over both light/dark theme values. */
-    footer {
-        --footer-bg: #1f1f1f;
-        --footer-wave: #ffffff;
-        --footer-link-color: rgba(255, 255, 255, 0.9);
-        --subscribe-input-bg-color: rgba(255, 255, 255, 0.1);
-        --social-icon-color: #ffffff;
-        --footer-text-soft: rgba(255, 255, 255, 0.4);
-    }
-
-    /* the strip behind the wave takes the colour of the section above (black carousel),
-       and the wave itself takes the footer colour, so there is no grey band in between */
-    footer .home_wave {
-        background-color: #000;
-    }
-
-    footer .home_wave #wave_img {
-        fill: #1f1f1f !important;
-    }
-</style>
 
 <body>
 
@@ -186,61 +77,9 @@
 
         <div class="remove-padding transition-none" id="home">
             <canvas class="hero-cubes-gl" aria-hidden="true"></canvas>
-            <div id="rev_slider_346_1_wrapper" class="rev_slider_wrapper fullscreen-container"
-                data-alias="beforeafterslider1" data-source="gallery" style="background:transparent;padding:0px;">
-                <!-- START REVOLUTION SLIDER 5.4.3.3 fullscreen mode -->
-                <div id="rev_slider_346_1" class="rev_slider fullscreenbanner" style="display:none;"
-                    data-version="5.4.3.3">
-                    <ul> <!-- SLIDE  -->
-                        <li data-index="rs-964" data-transition="fade" data-slotamount="default" data-hideafterloop="0"
-                            data-hideslideonmobile="off" data-easein="default" data-easeout="default"
-                            data-masterspeed="default" data-thumb="http://server.local/revslider/wp-content/uploads/"
-                            data-rotate="0" data-saveperformance="off" data-title="Slide" data-param1="" data-param2=""
-                            data-param3="" data-param4="" data-param5="" data-param6="" data-param7="" data-param8=""
-                            data-param9="" data-param10="" data-description="">
-                            <!-- MAIN IMAGE -->
-                            <img src=""
-                                data-bgcolor='linear-gradient(90deg, rgba(203,186,204,1) 0%, rgba(36,57,73,1) 100%)'
-                                style='background:linear-gradient(90deg, rgba(203,186,204,1) 0%, rgba(36,57,73,1) 100%)'
-                                alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat"
-                                data-bgparallax="off" class="rev-slidebg" data-no-retina>
-                            <!-- LAYERS -->
-
-                            <!-- LAYER NR. 6 -->
-                            <div class="tp-caption   tp-resizeme  tp-whiteshadow"
-                                id="slide-964-layer-1" data-x="['center','center','center','center']"
-                                data-hoffset="['0','0','0','0']" data-y="['middle','middle','middle','middle']"
-                                data-voffset="['110','110','110','0']" data-fontsize="['120','120','120','60']"
-                                data-lineheight="['120','120','120','60']" data-letterspacing="['50','50','20','10']"
-                                data-width="none" data-height="none" data-whitespace="nowrap" data-type="text"
-                                data-responsive_offset="on"
-                                data-frames='[{"delay":500,"speed":2000,"frame":"0","from":"opacity:0;fb:40px;","to":"o:1;fb:0;","ease":"Power4.easeInOut"},{"delay":"wait","speed":300,"frame":"999","to":"opacity:0;fb:0;","ease":"Power3.easeInOut"}]'
-                                data-textAlign="['center','center','center','center']" data-paddingtop="[0,0,0,0]"
-                                data-paddingright="[0,0,0,0]" data-paddingbottom="[0,0,0,0]"
-                                data-paddingleft="[180,180,145,0]" data-blendmode="screen"
-                                style="z-index: 10; white-space: nowrap; font-size: 120px; line-height: 120px; font-weight: 800; color: #ffffff; letter-spacing: 52px;font-family: 'Raleway', sans-serif;text-transform:uppercase;">
-                                DEVNDESK </div>
-
-                            <!-- LAYER NR. 8 -->
-                            <div class="tp-caption   tp-resizeme" id="slide-964-layer-46"
-                                data-x="['center','center','center','center']" data-hoffset="['0','0','0','0']"
-                                data-y="['bottom','bottom','bottom','bottom']" data-voffset="['70','70','70','80']"
-                                data-width="none" data-height="none" data-whitespace="nowrap" data-type="text"
-                                data-responsive_offset="on"
-                                data-frames='[{"delay":700,"speed":2000,"frame":"0","from":"sX:1;sY:1;opacity:0;fb:40px;","to":"o:1;fb:0;","ease":"Power4.easeInOut"},{"delay":"wait","speed":300,"frame":"999","to":"opacity:0;fb:0;","ease":"Power3.easeInOut"},{"frame":"hover","speed":"200","ease":"Linear.easeNone","to":"o:1;rX:0;rY:0;rZ:0;z:0;fb:0;","style":"c:rgb(0,0,0);bg:rgb(255,255,255);"}]'
-                                data-textAlign="['center','center','center','center']" data-paddingtop="[0,0,0,0]"
-                                data-paddingright="[40,40,40,40]" data-paddingbottom="[0,0,0,0]"
-                                data-paddingleft="[45,45,45,45]" data-blendmode="overlay"
-                                style="z-index: 12; white-space: nowrap; font-size: 15px; line-height: 60px; font-weight: 700; color: #ffffff; letter-spacing: 5px;font-family: 'Raleway', sans-serif;background-color:rgb(101,101,101);cursor:pointer;">
-                                MAKE A CHOICE </div>
-
-                        </li>
-                        <!-- SLIDE  -->
-
-                    </ul>
-                    <div class="tp-bannertimer tp-bottom" style="visibility: hidden !important;"></div>
-                </div>
-            </div><!-- END REVOLUTION SLIDER -->
+            <!-- hero title + button (css/home.css); replaced Revolution Slider -->
+            <div class="hero-title" aria-hidden="true">DEVNDESK</div>
+            <a href="contact.html" class="hero-cta">MAKE A CHOICE</a>
         </div>
 
         <!-- content -->
@@ -272,11 +111,11 @@
                                 </div>
                             </div>
 
-                            <a href="services.html" class="mil-button mil-arrow-place mil-btn-space gb" data-glass-btn="lime">
+                            <a href="service.html" class="mil-button mil-arrow-place mil-btn-space gb" data-glass-btn="lime">
                                 <span>What we do</span>
                             </a>
 
-                            <a href="portfolio-1.html" class="mil-link mil-muted mil-arrow-place gb" data-glass-btn="clear">
+                            <a href="portfolio_website.html" class="mil-link mil-muted mil-arrow-place gb" data-glass-btn="clear">
                                 <span>View works</span>
                             </a>
                         </div>
@@ -287,83 +126,83 @@
 
                     <div class="codesmooth">
                         <div class="glsqu" style="--gl:0;">
-                            <img src="img/Languages-icon/android-logo.png" alt="">
+                            <img src="img/Languages-icon/android-logo.png" alt="" loading="lazy" decoding="async">
                             <p>Android</p>
                         </div>
                         <div class="glsqu" style="--gl:1;">
-                            <img src="img/Languages-icon/apple-logo.png" alt="">
+                            <img src="img/Languages-icon/apple-logo.png" alt="" loading="lazy" decoding="async">
                             <p>IOS</p>
                         </div>
                         <div class="glsqu" style="--gl:2;">
-                            <img src="img/Languages-icon/flutter-icon.svg" alt="">
+                            <img src="img/Languages-icon/flutter-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>Flutter</p>
                         </div>
                         <div class="glsqu" style="--gl:3;">
-                            <img src="img/Languages-icon/react-icon.svg" alt="">
+                            <img src="img/Languages-icon/react-icon.svg" alt="" loading="lazy" decoding="async">
                             <p class="react-native-text">React Native</p>
                         </div>
                         <div class="glsqu" style="--gl:4;">
-                            <img src="img/Languages-icon/ionic-icons.png" alt="">
+                            <img src="img/Languages-icon/ionic-icons.png" alt="" loading="lazy" decoding="async">
                             <p>Ionic</p>
                         </div>
                         <div class="glsqu" style="--gl:5;">
-                            <img src="img/Languages-icon/java-icon.svg" alt="">
+                            <img src="img/Languages-icon/java-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>Java</p>
                         </div>
                         <div class="glsqu" style="--gl:6;">
-                            <img src="img/Languages-icon/python-icon.svg" alt="">
+                            <img src="img/Languages-icon/python-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>Python</p>
                         </div>
                         <div class="glsqu" style="--gl:7;">
-                            <img src="img/Languages-icon/net-core-icon.svg" alt="">
+                            <img src="img/Languages-icon/net-core-icon.webp" alt="" loading="lazy" decoding="async">
                             <p>.Net</p>
                         </div>
                         <div class="glsqu" style="--gl:8;">
-                            <img src="img/Languages-icon/angular-icon.png" alt="">
+                            <img src="img/Languages-icon/angular-icon.png" alt="" loading="lazy" decoding="async">
                             <p>Angular</p>
                         </div>
                         <div class="glsqu" style="--gl:9;">
-                            <img src="img/Languages-icon/reactjs-icon.svg" alt="">
+                            <img src="img/Languages-icon/reactjs-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>React Js</p>
                         </div>
                         <div class="glsqu" style="--gl:10;">
-                            <img src="img/Languages-icon/javascript-icon.png" alt="">
+                            <img src="img/Languages-icon/javascript-icon.png" alt="" loading="lazy" decoding="async">
                             <p>Javascript</p>
                         </div>
                         <div class="glsqu" style="--gl:11;">
-                            <img src="img/Languages-icon/nodejs-icon.png" alt="">
+                            <img src="img/Languages-icon/nodejs-icon.png" alt="" loading="lazy" decoding="async">
                             <p>Node Js</p>
                         </div>
                         <div class="glsqu" style="--gl:12;">
-                            <img src="img/Languages-icon/icons_laravel.png" alt="">
+                            <img src="img/Languages-icon/icons_laravel.png" alt="" loading="lazy" decoding="async">
                             <p>Laravel</p>
                         </div>
                         <div class="glsqu" style="--gl:13;">
-                            <img src="img/Languages-icon/php-icon.svg" alt="">
+                            <img src="img/Languages-icon/php-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>PHP</p>
                         </div>
                         <div class="glsqu" style="--gl:14;">
-                            <img src="img/Languages-icon/megento-icon.svg" alt="">
+                            <img src="img/Languages-icon/megento-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>Magento</p>
                         </div>
                         <div class="glsqu" style="--gl:15;">
-                            <img src="img/Languages-icon/shopify-icon.svg" alt="">
+                            <img src="img/Languages-icon/shopify-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>Shopify</p>
                         </div>
                         <div class="glsqu" style="--gl:16;">
-                            <img src="img/Languages-icon/wordpress-icon.svg" alt="">
+                            <img src="img/Languages-icon/wordpress-icon.svg" alt="" loading="lazy" decoding="async">
                             <p>Wordpress</p>
                         </div>
                         <div class="glsqu" style="--gl:17;">
-                            <img src="img/Languages-icon/gcp-icon.png" alt="">
+                            <img src="img/Languages-icon/gcp-icon.png" alt="" loading="lazy" decoding="async">
                             <p>GCP</p>
                         </div>
                         <div class="glsqu" style="--gl:18;">
-                            <img src="img/Languages-icon/aws.svg" alt="">
+                            <img src="img/Languages-icon/aws.webp" alt="" loading="lazy" decoding="async">
                             <p>AWS</p>
                         </div>
                         <div class="glsqu" style="--gl:19;">
-                            <img src="img/Languages-icon/azure-icon.png" alt="">
+                            <img src="img/Languages-icon/azure-icon.png" alt="" loading="lazy" decoding="async">
                             <p>Azure</p>
                         </div>
 
@@ -408,17 +247,17 @@
 
                             <ul class="carousel-item-wrapper" style="--_num-elements: 11">
 
-                                <li class="carousel-item" style="--_index: 1; --_image-url: url('https://images.unsplash.com/photo-1706485220806-2d0d9ce98555?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 1</a></li>
-                                <li class="carousel-item" style="--_index: 2; --_image-url: url('https://images.unsplash.com/photo-1706146280538-620fa8cda080?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 2</a></li>
-                                <li class="carousel-item" style="--_index: 3; --_image-url: url('https://images.unsplash.com/photo-1702298616106-adbe0f447455?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 3</a></li>
-                                <li class="carousel-item" style="--_index: 4; --_image-url: url('https://images.unsplash.com/photo-1565363887713-783cd82d36d2?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 4</a></li>
-                                <li class="carousel-item" style="--_index: 5; --_image-url: url('https://images.unsplash.com/photo-1701025034709-bef78e69d1ee?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 5</a></li>
-                                <li class="carousel-item" style="--_index: 6; --_image-url: url('https://images.unsplash.com/photo-1701824580548-4f285fc0b80a?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 6</a></li>
-                                <li class="carousel-item" style="--_index: 7; --_image-url: url('https://images.unsplash.com/photo-1558472306-75b150ac26eb?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 7</a></li>
-                                <li class="carousel-item" style="--_index: 8; --_image-url: url('https://images.unsplash.com/photo-1713623210045-95d02b35c4a2?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 8</a></li>
-                                <li class="carousel-item" style="--_index: 9; --_image-url: url('https://images.unsplash.com/photo-1700846968547-ace2dacd5e0b?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 9</a></li>
-                                <li class="carousel-item" style="--_index: 10; --_image-url: url('https://images.unsplash.com/photo-1700846978475-5f4dd936c00a?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 10</a></li>
-                                <li class="carousel-item" style="--_index: 11; --_image-url: url('https://images.unsplash.com/photo-1707788620837-cd3efcce3ceb?q=80&w=600&auto=format&fit=crop')"><a href="services.html">Our work 11</a></li>
+                                <li class="carousel-item" style="--_index: 1; --_image-url: url('https://images.unsplash.com/photo-1706485220806-2d0d9ce98555?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 1</a></li>
+                                <li class="carousel-item" style="--_index: 2; --_image-url: url('https://images.unsplash.com/photo-1706146280538-620fa8cda080?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 2</a></li>
+                                <li class="carousel-item" style="--_index: 3; --_image-url: url('https://images.unsplash.com/photo-1702298616106-adbe0f447455?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 3</a></li>
+                                <li class="carousel-item" style="--_index: 4; --_image-url: url('https://images.unsplash.com/photo-1565363887713-783cd82d36d2?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 4</a></li>
+                                <li class="carousel-item" style="--_index: 5; --_image-url: url('https://images.unsplash.com/photo-1701025034709-bef78e69d1ee?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 5</a></li>
+                                <li class="carousel-item" style="--_index: 6; --_image-url: url('https://images.unsplash.com/photo-1701824580548-4f285fc0b80a?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 6</a></li>
+                                <li class="carousel-item" style="--_index: 7; --_image-url: url('https://images.unsplash.com/photo-1558472306-75b150ac26eb?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 7</a></li>
+                                <li class="carousel-item" style="--_index: 8; --_image-url: url('https://images.unsplash.com/photo-1713623210045-95d02b35c4a2?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 8</a></li>
+                                <li class="carousel-item" style="--_index: 9; --_image-url: url('https://images.unsplash.com/photo-1700846968547-ace2dacd5e0b?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 9</a></li>
+                                <li class="carousel-item" style="--_index: 10; --_image-url: url('https://images.unsplash.com/photo-1700846978475-5f4dd936c00a?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 10</a></li>
+                                <li class="carousel-item" style="--_index: 11; --_image-url: url('https://images.unsplash.com/photo-1707788620837-cd3efcce3ceb?q=80&w=600&auto=format&fit=crop')"><a href="portfolio_website.html">Our work 11</a></li>
 
                                 <li class="carousel-ground"></li>
 
@@ -463,127 +302,8 @@
                 -->
                 <!-- partners end -->
 
-                <!-- footer -->
-                <footer>
-                    <div class="grax_tm_section mil-dark">
-                        <div class="grax_tm_copyright ">
-                            <div class="home_wave">
-                                <svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
-                                    <defs></defs>
-                                    <path id="wave_img" data-color="#000"
-                                        d="M 0 185.609 C 317.16666666666663 118.136 317.16666666666663 118.136 634.3333333333333 151.87 C 951.4999999999999 185.609 951.4999999999999 185.609 1268.6666666666665 116.402 C 1585.833333333333 47.195 1585.833333333333 47.195 1903 131.925 L 1903 507 L 0 507 Z"
-                                        fill="#000"></path>
-                                </svg>
-                            </div>
-                            <div class="container mil-p-120-60">
-                                <div class="row justify-content-between">
-                                    <div class="col-md-4 col-lg-4 mil-mb-60">
-
-                                        <div class="mil-muted mil-logo mil-up mil-mb-30 footer-text">Ashley.</div>
-
-                                        <p class="mil-light-soft mil-up mil-mb-30 footer-text">Subscribe our newsletter:</p>
-
-                                        <form class="mil-subscribe-form mil-up">
-                                            <input type="text" placeholder="Enter our email">
-                                            <button type="submit"
-                                                class="mil-button mil-icon-button-sm mil-arrow-place"></button>
-                                        </form>
-
-                                    </div>
-                                    <div class="col-md-7 col-lg-6">
-                                        <div class="row justify-content-end">
-                                            <div class="col-md-6 col-lg-7">
-
-                                                <nav class="mil-footer-menu mil-mb-60">
-                                                    <ul>
-                                                        <li class="mil-up mil-active">
-                                                            <a href="home-1.html">Home</a>
-                                                        </li>
-                                                        <li class="mil-up">
-                                                            <a href="portfolio-1.html">Portfolio</a>
-                                                        </li>
-                                                        <li class="mil-up">
-                                                            <a href="services.html">Services</a>
-                                                        </li>
-                                                        <li class="mil-up">
-                                                            <a href="contact.html">Contact</a>
-                                                        </li>
-                                                        <li class="mil-up">
-                                                            <a href="blog.html">Blog</a>
-                                                        </li>
-                                                    </ul>
-                                                </nav>
-
-                                            </div>
-                                            <div class="col-md-6 col-lg-5">
-
-                                                <ul class="mil-menu-list mil-up mil-mb-60">
-                                                    <li><a href="#." class="mil-light-soft footer-text-soft">Privacy Policy</a></li>
-                                                    <li><a href="#." class="mil-light-soft footer-text-soft">Terms and conditions</a>
-                                                    </li>
-                                                    <li><a href="#." class="mil-light-soft footer-text-soft">Cookie Policy</a></li>
-                                                    <li><a href="#." class="mil-light-soft footer-text-soft">Careers</a></li>
-                                                </ul>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row justify-content-between flex-sm-row-reverse">
-                                    <div class="col-md-7 col-lg-6">
-
-                                        <div class="row justify-content-between">
-
-                                            <div class="col-md-6 col-lg-5 mil-mb-60">
-
-                                                <h6 class="mil-muted mil-up mil-mb-30 footer-text">Canada</h6>
-
-                                                <p class="mil-light-soft mil-up footer-text-soft">71 South Los Carneros Road,
-                                                    California <span class="mil-no-wrap">+51 174 705 812</span></p>
-
-                                            </div>
-                                            <div class="col-md-6 col-lg-5 mil-mb-60">
-
-                                                <h6 class="mil-muted mil-up mil-mb-30 footer-text">Germany</h6>
-
-                                                <p class="mil-light-soft mil-up footer-text-soft">Leehove 40, 2678 MC De Lier,
-                                                    Netherlands <span class="mil-no-wrap">+31 174 705 811</span></p>
-
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <div class="col-md-4 col-lg-6 mil-mb-60">
-
-                                        <div class="mil-vert-between">
-                                            <div class="mil-mb-30">
-                                                <ul class="mil-social-icons mil-up">
-                                                    <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-facebook-f"></i> <!-- Facebook Icon -->
-                                                    </a></li>
-                                                    <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-twitter"></i> <!-- Twitter Icon -->
-                                                    </a></li>
-                                                    <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-instagram"></i> <!-- Instagram Icon -->
-                                                    </a></li>
-                                                    <li><a href="#." target="_blank" class="social-icon footer-text">
-                                                        <i class="fab fa-linkedin-in"></i> <!-- LinkedIn Icon -->
-                                                    </a></li>
-                                                </ul>
-                                                
-                                            </div>
-                                            <p class="mil-light-soft mil-up footer-text-soft">© Copyright 2023 - Mil. All Rights
-                                                Reserved.</p>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
+                <!-- footer (components/footer.html) -->
+                <div id="footerPlaceholder" data-wave="home_wave"></div>
 
 
                 <!-- START: Page Progress -->
@@ -718,35 +438,19 @@
     </div>
     <!-- wrapper end -->
 
+<script src="js/plugins/jquery.min.js?v=1.1.0"></script>
+<script src="js/plugins/gsap.min.js?v=1.1.0"></script>
+<script src="js/plugins/smooth-scroll.js?v=1.1.0"></script>
+<script src="js/plugins/ScrollTrigger.min.js?v=1.1.0"></script>
+<script src="js/plugins/ScrollTo.min.js?v=1.1.0"></script>
+<script src="js/wavify.js?v=1.1.0"></script>
+<script src="js/main.js?v=1.2.0"></script>
+<script src="js/float_element.js?v=1.1.0"></script>
+<script type="module" src="./js/bulb.js?v=1.2.0"></script>
+<script type="module" src="./js/hero-cubes.js?v=1.1.0"></script>
+<script src="js/proximity-type.js?v=1.1.0"></script>
+<script type="module" src="./js/glass-button.js?v=1.1.0"></script>
+
 </body>
 
 </html>
-
-<script src="js/plugins/jquery.min.js?v=1.0.0"></script>
-<script src="js/plugins/swup.min.js?v=1.0.0"></script>
-<script src="js/plugins/swiper.min.js?v=1.0.0"></script>
-<script src="js/plugins/fancybox.min.js?v=1.0.0"></script>
-<script src="js/plugins/gsap.min.js?v=1.0.0"></script>
-<script src="js/plugins/smooth-scroll.js?v=1.0.0"></script>
-<script src="js/plugins/ScrollTrigger.min.js?v=1.0.0"></script>
-<script src="js/plugins/ScrollTo.min.js?v=1.0.0"></script>
-<script src="js/plugins.js?v=1.0.0"></script>
-<script src="js/main.js?v=1.0.0"></script>
-<script src='js/revolution.addon.beforeafter.min.js?ver=1.0.0&v=1.0.0'></script>
-<script src='js/revolution.addon.particles.min.js?ver=1.0.3&v=1.0.0'></script>
-<script src="js/services_slider.js?v=1.0.0"></script>
-<script src="js/jquery.themepunch.tools.min.js?v=1.0.0"></script>
-<script src="js/jquery.themepunch.revolution.min.js?v=1.0.0"></script>
-<script src="js/revolution.extension.layeranimation.min.js?v=1.0.0"></script>
-<script src="js/revolution.extension.parallax.min.js?v=1.0.0"></script>
-<script src="js/revolution.extension.slideanims.min.js?v=1.0.0"></script>
-<script src="js/float_element.js?v=1.0.0"></script>
-<script type="module" src="./js/bulb.js?v=1.0.0"></script>
-<script type="module" src="./js/hero-cubes.js?v=1.0.0"></script>
-<script src="js/proximity-type.js?v=1.0.0"></script>
-<script type="module" src="./js/glass-button.js?v=1.0.0"></script>
-<script>
-    $(".redirect-to-home, #slide-964-layer-46").on('click', function() {
-        window.location.href = 'contact.html';
-    })
-</script>

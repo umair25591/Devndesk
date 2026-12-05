@@ -5,6 +5,9 @@ document.documentElement.dataset.theme = 'dark'
 
 gsap.registerPlugin(Draggable)
 
+// the light-cord toggle only exists on some layouts; skip the setup (which would throw) when it's absent
+if (document.querySelector('.bulb-form') && document.querySelector('.toggle-scene__dummy-cord line')) {
+
 // Used to calculate distance of "tug"
 let startX
 let startY
@@ -68,7 +71,6 @@ for (let i = 1; i < CORDS.length; i++) {
   const startShape = CORDS[0].getAttribute('d');
   const endShape = CORDS[i].getAttribute('d');
 
-  console.log(endShape);
 
   CORD_TL.add(
     gsap.to(CORDS[0], {
@@ -124,3 +126,4 @@ Draggable.create(PROXY, {
     
   },
 })
+}

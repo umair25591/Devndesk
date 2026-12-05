@@ -142,14 +142,13 @@ carousel
         --carousel-direction-animation-play-state: paused;
 }
 
-/* the carousel is wider than the screen on small devices: keep the arrows on screen */
-@media only screen and (max-width: 48rem) {
-        .carousel-section .carousel .carousel-control-button.left {
-                left: calc(50% - 50vw + 0.5rem);
-        }
-        .carousel-section .carousel .carousel-control-button.right {
-                right: calc(50% - 50vw + 0.5rem);
-        }
+/* whenever the carousel is wider than the screen (any width, not just <=48rem):
+   pull the arrows in so they stay on screen; otherwise they sit at the ring's edge */
+.carousel-section .carousel .carousel-control-button.left {
+        left: max(0px, calc(50% - 50vw + 0.75rem));
+}
+.carousel-section .carousel .carousel-control-button.right {
+        right: max(0px, calc(50% - 50vw + 0.75rem));
 }
 
 .carousel-section .carousel .carousel-rotation-direction {

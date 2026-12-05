@@ -49,9 +49,6 @@ p.s. I am available for Freelance hire (UI design, web development). email: mill
 
 
 --------------------------------------------*/
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap");
-@import url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css);
-@import url("../css/icofont.min.css");
 
 :root {
 	
@@ -105,6 +102,17 @@ body {
   line-height: 150%;
   -ms-scroll-chaining: none;
       overscroll-behavior: none;
+  /* safety net: nothing may ever create a horizontal scrollbar */
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
 }
 @media screen and (max-width: 768px) {
   html,
@@ -147,6 +155,12 @@ body {
   display: flex;
 }
 
+@media screen and (max-width: 767px) {
+  /* stacked footer columns: let the column grow with its content */
+  footer .mil-vert-between {
+    height: auto;
+  }
+}
 .mil-vert-between {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -834,6 +848,22 @@ breadcrumbs
 .mil-breadcrumbs.mil-light li a:hover {
   color: #D8FF36 !important;
 }
+@media screen and (max-width: 576px) {
+  .mil-breadcrumbs {
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    row-gap: 6px;
+    max-width: 100%;
+  }
+  .mil-breadcrumbs li a {
+    white-space: normal;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+  }
+  .mil-breadcrumbs li:after {
+    margin: 0 8px;
+  }
+}
 .mil-breadcrumbs.mil-center {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
@@ -1275,6 +1305,8 @@ frame
 .mil-frame {
   padding: 50px 60px 60px 60px;
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 2;
   pointer-events: none;
   display: -webkit-box;
@@ -1348,6 +1380,26 @@ frame
   color: rgb(0, 0, 0);
   -webkit-transform: rotate(-90deg) translateX(138px) translateY(-138px);
           transform: rotate(-90deg) translateX(138px) translateY(-138px);
+}
+/* the side labels sit over both light and dark sections: a mid grey reads on either */
+.mil-frame .mil-frame-bottom .mil-current-page,
+.mil-frame .mil-frame-bottom .mil-current-page a,
+.mil-frame .mil-frame-bottom .mil-back-to-top .mil-link {
+  color: #8a8a8a;
+}
+.mil-frame .mil-frame-bottom .mil-current-page a {
+  font-size: inherit;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.mil-frame .mil-frame-bottom .mil-current-page a:before {
+  display: none;
+}
+.mil-frame .mil-frame-bottom .mil-back-to-top .mil-link svg {
+  background-color: rgba(138, 138, 138, 0.15);
+}
+.mil-frame .mil-frame-bottom .mil-back-to-top .mil-link svg path {
+  fill: #8a8a8a;
 }
 .mil-frame .mil-frame-bottom .mil-back-to-top {
   width: 300px;
@@ -1449,9 +1501,16 @@ menu
 ------------------------------------------- */
 .mil-menu-frame {
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 9;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background-color: rgb(0, 0, 0);
   opacity: 0;
   pointer-events: none;
@@ -1462,11 +1521,14 @@ menu
   pointer-events: none;
 }
 .mil-menu-frame .mil-frame-top {
-  position: absolute;
+  /* pinned, so the close button stays reachable when a tall menu scrolls */
+  position: fixed;
   top: 0;
   left: 0;
+  z-index: 2;
   width: 100%;
   padding: 50px 60px;
+  background-color: rgb(0, 0, 0);
 }
 @media screen and (max-width: 1200px) {
   .mil-menu-frame .mil-frame-top {
@@ -1597,7 +1659,9 @@ menu
 }
 
 .mil-main-menu {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 140px 0 80px;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -1727,11 +1791,18 @@ menu
   .mil-main-menu ul li {
     margin-bottom: 30px;
   }
+  .mil-main-menu {
+    padding: 120px 0 60px;
+  }
   .mil-main-menu ul li a {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
-            margin-top: 40px;
+    font-size: 44px;
+    text-align: center;
+  }
+  .mil-main-menu > ul > li > a {
+    margin-top: 20px;
   }
   .mil-main-menu ul li a:before {
     display: none;
@@ -1753,7 +1824,10 @@ menu
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
-            margin-top: 0px;
+    font-size: 26px;
+  }
+  .mil-main-menu > ul > li > a {
+    margin-top: 0px;
   }
 
 }
@@ -3175,6 +3249,23 @@ footer
   -webkit-transform: none;
           transform: none;
 }
+
+/* policy links row in components/footer.html */
+.mil-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mil-footer-legal a {
+  font-size: 15px;
+  transition: color 0.3s;
+}
+.mil-footer-legal a:hover {
+  color: #D8FF36 !important;
+}
 @media screen and (max-width: 768px) {
   .mil-footer-menu {
     margin-bottom: 60px;
@@ -3538,6 +3629,7 @@ footer
 }
 
 .progressbar{
+    display: none; /* never shown (its .animate state was never wired up); kept hidden so nothing sits off-screen */
     position: fixed;
 	height: 100px;
     width: 1px;
@@ -4646,6 +4738,8 @@ page transitions
 
 .mil-curtain {
   position: fixed;
+  top: 0;
+  left: 0;
   pointer-events: none;
   z-index: 4;
   background-color: rgb(0, 0, 0);
@@ -4917,6 +5011,16 @@ html.is-animating .mil-menu-frame {
   .handle-preloader .animation-preloader .txt-loading .letters-loading {font-size: 30px; letter-spacing: 10px;}
 }
 
+/* fluid preloader word: never wraps or overflows between breakpoints */
+.handle-preloader .animation-preloader .txt-loading {
+  white-space: nowrap;
+}
+.handle-preloader .animation-preloader .txt-loading .letters-loading {
+  font-size: clamp(26px, 8.5vw, 70px);
+  line-height: 1;
+  letter-spacing: clamp(6px, 2vw, 15px);
+}
+
 
 
 /* ============================================================================ ROBOT STYLING ============================================================*/
@@ -4985,7 +5089,6 @@ html.is-animating .mil-menu-frame {
 
 
 /* =======================================load ========================*/
-@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400&display=swap');
 
 * {
   box-sizing: border-box;
@@ -5009,6 +5112,13 @@ html.is-animating .mil-menu-frame {
   height: 276px;
   position: relative;
   width: 354px;
+}
+/* scale the fixed-geometry loader down on narrow phones instead of clipping it */
+@media screen and (max-width: 400px) {
+  .main-loaderBox { transform: scale(0.85); }
+}
+@media screen and (max-width: 340px) {
+  .main-loaderBox { transform: scale(0.78); }
 }
 
 .divider {

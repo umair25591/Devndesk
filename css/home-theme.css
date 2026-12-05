@@ -1,0 +1,44 @@
+/* -------------------------------------------
+
+Home page overrides of style.css (dark theme: light text).
+Load directly after style.css, only on index.html.
+
+------------------------------------------- */
+
+p {
+  color: white;
+}
+
+h1,
+.mil-h1,
+h2,
+.mil-h12,
+h3,
+.mil-h3,
+h4,
+.mil-h4,
+h5,
+.mil-h5,
+h6,
+.mil-h6 {
+  color: rgb(255, 255, 255);
+}
+
+.mil-suptitle.mil-suptitle-right {
+  color: #ffffff;
+}
+
+.mil-suptitle.mil-suptitle-dark:before {
+  background-color: rgb(255, 255, 255);
+}
+
+@media only screen and (max-width: 1200px) {
+  .toggle-scene {
+    width: 50% !important;
+  }
+
+  .bulb-form {
+    top: 0 !important;
+    right: 5rem !important;
+  }
+}

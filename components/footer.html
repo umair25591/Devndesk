@@ -1,35 +1,32 @@
+<!-- Shared footer: loaded into #footerPlaceholder by js/main.js.
+     The wave wrapper class comes from the placeholder's data-wave attribute (my_wave by default). -->
 <footer>
     <div class="grax_tm_section mil-dark">
-        <div class="grax_tm_copyright ">
-            <div class="home_wave">
+        <div class="grax_tm_copyright">
+            <div class="my_wave" data-footer-wave>
                 <svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
-                    <defs></defs>
-                    <path id="wave_img" data-color="#000"
+                    <path id="wave_img"
                         d="M 0 185.609 C 317.16666666666663 118.136 317.16666666666663 118.136 634.3333333333333 151.87 C 951.4999999999999 185.609 951.4999999999999 185.609 1268.6666666666665 116.402 C 1585.833333333333 47.195 1585.833333333333 47.195 1903 131.925 L 1903 507 L 0 507 Z"
-                        fill="#fff"></path>
+                        fill="#000"></path>
                 </svg>
             </div>
             <div class="container mil-p-120-60">
                 <div class="row justify-content-between">
                     <div class="col-md-4 col-lg-4 mil-mb-60">
 
-                        <div class="mil-muted mil-logo mil-up mil-mb-30">DEV N DESK.</div>
+                        <div class="mil-muted mil-logo mil-up mil-mb-30 footer-text">DEV N DESK.</div>
                         <div class="mil-vert-between">
                             <div class="mil-mb-30">
+                                <!-- TODO: add the real profile URLs, then uncomment
                                 <ul class="mil-social-icons mil-up">
-                                    <li><a href="#." target="_blank" class="social-icon"> <i
-                                                class="fab fa-instagram footer-icons"></i></a></li>
-                                    <li><a href="#." target="_blank" class="social-icon"> <i
-                                                class="fab fa-linkedin footer-icons"></i></a></li>
-                                    <li><a href="#." target="_blank" class="social-icon"> <i
-                                                class="fa fa-twitter footer-icons"></i></a></li>
-                                    <li><a href="#." target="_blank" class="social-icon"> <i
-                                                class="fab fa-facebook footer-icons"></i></a></li>
-
+                                    <li><a href="#." target="_blank" rel="noopener" class="social-icon footer-text" aria-label="Instagram"><i class="fab fa-instagram footer-icons"></i></a></li>
+                                    <li><a href="#." target="_blank" rel="noopener" class="social-icon footer-text" aria-label="LinkedIn"><i class="fab fa-linkedin-in footer-icons"></i></a></li>
+                                    <li><a href="#." target="_blank" rel="noopener" class="social-icon footer-text" aria-label="Twitter"><i class="fab fa-twitter footer-icons"></i></a></li>
+                                    <li><a href="#." target="_blank" rel="noopener" class="social-icon footer-text" aria-label="Facebook"><i class="fab fa-facebook-f footer-icons"></i></a></li>
                                 </ul>
+                                -->
                             </div>
-                            <p class="mil-light-soft mil-up">© Copyright 2024 - DEVNDESK. All Rights
-                                Reserved.</p>
+                            <p class="mil-light-soft mil-up footer-text-soft">© Copyright <span data-footer-year>2024</span> - DEVNDESK. All Rights Reserved.</p>
                         </div>
                     </div>
                     <div class="col-md-7 col-lg-6">
@@ -38,45 +35,42 @@
 
                                 <nav class="mil-footer-menu mil-mb-60">
                                     <ul>
-                                        <li class="mil-up ">
-                                            <a href="index.html">Home</a>
-                                        </li>
-                                        <li class="mil-up">
-                                            <a href="portfolio-1.html">Portfolio</a>
-                                        </li>
-                                        <li class="mil-up mil-active">
-                                            <a href="services.html">Services</a>
-                                        </li>
-                                        <li class="mil-up ">
-                                            <a href="contact.html">Contact</a>
-                                        </li>
-                                        <!-- <li class="mil-up">
-                                            <a href="blog.html">Blog</a>
-                                        </li> -->
+                                        <li class="mil-up"><a href="index.html">Home</a></li>
+                                        <li class="mil-up"><a href="portfolio_website.html">Portfolio</a></li>
+                                        <li class="mil-up"><a href="service.html">Services</a></li>
+                                        <li class="mil-up"><a href="contact.html">Contact</a></li>
                                     </ul>
                                 </nav>
 
                             </div>
 
+                            <!-- TODO: office addresses (the old ones were template placeholders), then uncomment
                             <div class="col-md-6 col-lg-5">
 
-                                <h6 class="mil-muted mil-up mil-mb-30">Canada</h6>
+                                <h6 class="mil-muted mil-up mil-mb-30 footer-text">Canada</h6>
 
-                                <p class="mil-light-soft mil-up">71 South Los Carneros Road, California
+                                <p class="mil-light-soft mil-up footer-text-soft">71 South Los Carneros Road, California
                                     <span class="mil-no-wrap">+51 174 705 812</span>
                                 </p>
 
+                                <h6 class="mil-muted mil-up mil-mb-30 cus footer-text">Germany</h6>
 
-                                <h6 class="mil-muted mil-up mil-mb-30 cus">Germany</h6>
-
-                                <p class="mil-light-soft mil-up">Leehove 40, 2678 MC De Lier,
+                                <p class="mil-light-soft mil-up footer-text-soft">Leehove 40, 2678 MC De Lier,
                                     Netherlands <span class="mil-no-wrap">+31 174 705 811</span></p>
                             </div>
+                            -->
 
                         </div>
                     </div>
                 </div>
 
+                <ul class="mil-footer-legal mil-up">
+                    <li><a href="privacy_policy.html" class="mil-light-soft footer-text-soft">Privacy Policy</a></li>
+                    <li><a href="terms_and_condition.html" class="mil-light-soft footer-text-soft">Terms and Conditions</a></li>
+                    <li><a href="disclaimer.html" class="mil-light-soft footer-text-soft">Disclaimer</a></li>
+                    <li><a href="user_agreement.html" class="mil-light-soft footer-text-soft">User Agreement</a></li>
+                    <li><a href="cancellation_and_refund.html" class="mil-light-soft footer-text-soft">Cancellation &amp; Refund</a></li>
+                </ul>
 
             </div>
         </div>

@@ -1,59 +1,11 @@
-[data-theme='dark']:root {
-    --hue: 53;
-    --bg: #e8e3e3;
-    --fg: #1c1717;
-    --primary: #f20d0d;
-    --trans-dur: 0.3s;
-    --trans-timing1: cubic-bezier(0.65, 0, 0.35, 1);
-    --trans-timing2: cubic-bezier(0.65, 0, 0.35, 1.35);
-    --logo-color: white;
-    --logo-mobile-color: rgb(0, 0, 0);
-    --nav-bg-color: rgba(255, 255, 255, 0.95);
-    --text-color: rgb(255, 255, 255);
-    --breadcrumbs-line: rgba(255, 255, 255, 0.1);
-    --mil-muted: rgba(0, 0, 0, 0.9);
-    --mil-soft: rgba(0, 0, 0, 0.4);
-    --footer-bg: rgb(255, 255, 255);
-    --footer-link-color: rgba(0, 0, 0, 0.9);
-    --subscribe-input-bg-color: rgba(0, 0, 0, 0.1);
-    --social-icon-color: rgb(0, 0, 0);
-    --footer-wave: #434343;
-    --text-white: rgb(0, 0, 0);
-    --footer-text-soft: rgba(0, 0, 0, 0.4);
-}
+/* -------------------------------------------
 
-[data-theme='light']:root {
-    --hue: 53;
-    --bg: #e8e3e3;
-    --fg: #1c1717;
-    --primary: #f20d0d;
-    --trans-dur: 0.3s;
-    --trans-timing1: cubic-bezier(0.65, 0, 0.35, 1);
-    --trans-timing2: cubic-bezier(0.65, 0, 0.35, 1.35);
-    --logo-color: rgb(0, 0, 0);
-    --logo-mobile-color: white;
-    --nav-bg-color: rgba(0, 0, 0, 0.95);
-    --text-color: rgb(0, 0, 0);
-    --breadcrumbs-line: rgba(0, 0, 0, 0.1);
-    --mil-muted: rgb(255 255 255 / 90%);
-    --mil-soft: rgba(255, 255, 255, 0.4);
-    --footer-bg: rgb(0, 0, 0);
-    --footer-link-color: rgba(255, 255, 255, 0.9);
-    --subscribe-input-bg-color: rgba(255, 255, 255, 0.1);
-    --social-icon-color: rgb(255, 255, 255);
-    --footer-wave: #434343;
-    --text-white: white;
-    --footer-text-soft: rgba(255, 255, 255, 0.4);
-}
+Services page (service.html). Loads after css/sections.css (shared svc- styles).
+Hero: three.js spheres (js/service.js).
 
-.footer-text {
-    color: var(--text-white) !important;
-}
+------------------------------------------- */
 
-.footer-text-soft {
-    color: var(--footer-text-soft) !important;
-}
-
+/* ---------- hero (unchanged) ---------- */
 #webgl-canvas {
     position: relative;
     top: 0;
@@ -65,94 +17,522 @@
 }
 
 #app {
-    margin: 0;
-    width: 100vw;
-    height: 100vh;
-    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0.5) 200%);
-}
-
-#app {
     position: relative;
-    height: 100%;
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 320px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0.5) 200%);
     font-family: "Montserrat", serif;
 }
 
-/* .mil-breadcrumbs li:after {
-    color: var(--text-color) !important;
-} */
-
-.mil-breadcrumbs li a {
-    color: black;
+/* ---------- fixed header ----------
+   White + difference blend: reads black over the light hero and white over the dark sections.
+   Desktop only: at <=1200px the header is a solid black bar, which the blend would make invisible
+   (the logo would then float over the page content). */
+@media screen and (min-width: 1201px) {
+    .mil-frame {
+        mix-blend-mode: difference;
+    }
 }
 
-.mil-breadcrumbs:before {
-    background-color: var(--breadcrumbs-line) !important;
+.mil-frame .mil-frame-top .mil-logo-front,
+.mil-frame .mil-current-page,
+.mil-frame .mil-back-to-top .mil-link {
+    color: #fff !important;
 }
 
-.mil-muted {
-    color: rgb(0, 0, 0);
+.mil-frame .mil-frame-top .mil-menu-btn span,
+.mil-frame .mil-frame-top .mil-menu-btn span:after,
+.mil-frame .mil-frame-top .mil-menu-btn span:before {
+    background: #fff !important;
 }
 
-.mil-light-soft {
-    color: black;
+/* ---------- what we do ---------- */
+.svc-services {
+    padding-top: 0;
 }
 
-.grax_tm_copyright {
-    background-color: var(--footer-bg) !important;
+.svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+    gap: 20px;
 }
 
-.mil-footer-menu ul li a {
-    color: var(--footer-link-color) !important;
+.svc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 34px;
+    background: var(--svc-card);
+    border: 1px solid var(--svc-line);
+    border-radius: 20px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
-.mil-subscribe-form input {
-    background-color: var(--subscribe-input-bg-color) !important;
+.svc-card:hover {
+    border-color: rgba(216, 255, 54, 0.6);
+    transform: translateY(-4px);
 }
 
-.mil-social-icons li a {
-    color: var(--social-icon-color);
+.svc-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.my_wave {
-    background-color: var(--footer-wave);
+.svc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--svc-accent);
 }
 
-.color-white{
-    color: white !important;
+.svc-card-title {
+    font-size: clamp(22px, 2.2vw, 28px) !important;
+    font-weight: 500 !important;
 }
 
-.card-color-white{
-    color: white !important;
+.svc-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--svc-text-soft);
 }
 
-.mil-service-list.mil-dark li:first-child {
-    border-top: solid 1px rgba(255, 255, 255, 0.1) !important;
+.svc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto !important;
 }
 
-.mil-service-list.mil-dark li {
-    border-bottom: solid 1px rgba(255, 255, 255, 0.1);
+.svc-tags li {
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 7px 13px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.88);
 }
 
-.mil-service-card-lg.mil-other-card:hover .card-color-white {
-    color: #000000 !important;
+/* ---------- how we work ---------- */
+.svc-process {
+    background: var(--svc-grey);
 }
 
-.mil-service-card-lg.mil-other-card:hover .mil-service-list.mil-dark li:first-child {
-    border-top: solid 1px rgba(0, 0, 0, 0.1) !important;
+.svc-process .svc-title {
+    margin-bottom: 56px;
 }
 
-.mil-service-card-lg.mil-other-card:hover .mil-service-list.mil-dark li {
-    border-bottom: solid 1px rgba(0, 0, 0, 0.1);
+.svc-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }
 
-.mil-breadcrumbs li a {
-    color: #ffffff !important;
+.svc-steps li {
+    padding: 28px 28px 28px 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
 }
 
-.mil-breadcrumbs li:after {
-    color: rgb(255 255 255) !important;
+.svc-steps li:first-child {
+    border-top-color: var(--svc-accent);
 }
 
-.mil-accordion-group {
-    border-bottom: solid 1px rgb(255 255 255 / 20%) !important;
+.svc-steps li:first-child .svc-num {
+    color: var(--svc-accent);
+}
+
+.svc-steps .svc-num {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.svc-steps h3 {
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.svc-steps p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--svc-text-soft);
+}
+
+/* ---------- tech strip ---------- */
+.svc-tech {
+    padding: clamp(60px, 7vw, 90px) 0;
+}
+
+.svc-tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.svc-tech-title {
+    flex: 0 1 300px;
+    font-size: 28px;
+    font-weight: 300 !important;
+}
+
+.svc-tech-title strong {
+    font-weight: 600;
+}
+
+.svc-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    flex: 1 1 600px;
+    justify-content: flex-end;
+}
+
+.svc-tech-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 82px;
+    padding: 14px 0;
+    background: #1e1e1e;
+    border: 1px solid var(--svc-line);
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.svc-tech-list img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* ---------- clients ---------- */
+.svc-clients {
+    background: var(--svc-grey);
+}
+
+.svc-clients-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+}
+
+.svc-clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+}
+
+.svc-clients-grid a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    aspect-ratio: 1;
+    color: #fff;
+    text-decoration: none;
+}
+
+.svc-clients-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.svc-clients-grid span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 18px 16px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.svc-clients-grid a:hover img,
+.svc-clients-grid a:focus-visible img {
+    transform: scale(1.05);
+}
+
+.svc-clients-grid a:hover span,
+.svc-clients-grid a:focus-visible span {
+    opacity: 1;
+    transform: none;
+}
+
+.svc-clients-grid a:focus-visible {
+    outline: 2px solid var(--svc-accent);
+    outline-offset: 3px;
+}
+
+/* touch screens have no hover: always show the name */
+@media (hover: none) {
+    .svc-clients-grid span {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- testimonials (switched off in service.html until clients approve their quotes) ---------- */
+.svc-testimonials .svc-title {
+    margin-bottom: 48px;
+}
+
+.svc-quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+}
+
+.svc-quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    margin: 0;
+    padding: 34px;
+    background: var(--svc-card);
+    border: 1px solid var(--svc-line);
+    border-radius: 20px;
+}
+
+.svc-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.svc-quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: var(--svc-text-soft);
+}
+
+.svc-quote figcaption img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.svc-quote figcaption strong {
+    display: block;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ---------- pricing ---------- */
+.svc-pricing {
+    background: #f2f2f0;
+    color: #000;
+}
+
+.svc-pricing h2,
+.svc-pricing h3 {
+    color: #000;
+}
+
+.svc-pricing-head {
+    max-width: 760px;
+    margin: 0 auto 56px;
+    text-align: center;
+}
+
+.svc-pricing-head .svc-title {
+    margin-bottom: 16px;
+}
+
+.svc-pricing-head .svc-lead {
+    color: #444;
+}
+
+.svc-plans {
+    display: grid;
+    /* 3 across on desktop, 2 (+ last card full width) on tablets, 1 on phones: never an orphan card */
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+@media screen and (min-width: 640px) {
+    .svc-plans {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .svc-plans > .svc-plan:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .svc-plans {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .svc-plans > .svc-plan:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+}
+
+.svc-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 36px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 22px;
+}
+
+.svc-plan h3 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.svc-plan-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.svc-price {
+    font-size: clamp(28px, 2.6vw, 34px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #000;
+}
+
+.svc-price span {
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 400;
+    color: #555;
+}
+
+.svc-price-note {
+    margin-top: -12px !important;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.svc-plan ul {
+    padding-left: 18px !important;
+    list-style: disc !important;
+    font-size: 15px;
+    line-height: 2;
+    color: #333;
+}
+
+.svc-plan .svc-btn {
+    margin-top: auto;
+}
+
+/* featured plan: rainbow border, like the glowing code window on the home page */
+.svc-plan-featured {
+    border: 2px solid transparent;
+    background: linear-gradient(#000, #000) padding-box,
+        linear-gradient(135deg, #D8FF36, #36ffd2, #7a5cff, #ff4fd8) border-box;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.svc-plan-featured h3,
+.svc-plan-featured .svc-price {
+    color: #fff;
+}
+
+.svc-plan-featured .svc-plan-text,
+.svc-plan-featured .svc-price span {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.svc-plan-featured ul {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.svc-badge {
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 40px;
+    background: var(--svc-accent);
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* ---------- small screens ---------- */
+@media screen and (max-width: 1024px) {
+    .svc-tech-list {
+        justify-content: flex-start;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .svc-clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .svc-clients-grid a {
+        border-radius: 12px;
+    }
+
+    .svc-clients-grid span {
+        padding: 28px 10px 10px;
+        font-size: 13px;
+    }
+
+    .svc-tech-list {
+        gap: 10px;
+    }
+
+    .svc-tech-list li {
+        width: calc((100% - 30px) / 4);
+        min-width: 64px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .svc-card,
+    .svc-plan {
+        padding: 26px;
+    }
+
+    .svc-tech-list {
+        justify-content: flex-start;
+    }
+
+    .svc-steps li {
+        padding-right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-card {
+        transition: none;
+    }
 }

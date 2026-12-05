@@ -2,13 +2,10 @@ import Spheres2Background from 'https://cdn.jsdelivr.net/npm/threejs-components@
 
 const bg = Spheres2Background(document.getElementById('webgl-canvas'), {
   count: 200,
-  colors: [0xff0000, 0x0, 0xffffff],
+  colors: [0x000000, 0x000000, 0xd8ff36],
   minSize: 0.5,
   maxSize: 1
 })
 
-const button1 = document.getElementById('colors-btn')
-
-document.body.addEventListener('click', (ev) => {
-  if (ev.target !== button1) bg.togglePause()
-})
+// click on the hero to pause / resume the spheres (clicks elsewhere on the page are ignored)
+document.getElementById('app').addEventListener('click', () => bg.togglePause())

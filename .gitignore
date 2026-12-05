@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# editor settings (.vscode/settings.json is shared on purpose)
+.idea/
+
+# real credentials (copy config.example.php to config.php)
+config.php
+
+# logs
+*.log

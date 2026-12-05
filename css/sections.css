@@ -1,0 +1,254 @@
+/* -------------------------------------------
+
+Shared Dev N Desk sections (svc- classes): colours, type, buttons, intro, call to action, footer colours.
+Used by service.html and portfolio_website.html. Page-specific styles live in each page's own CSS.
+
+------------------------------------------- */
+
+:root {
+    --svc-accent: #D8FF36;
+    --svc-black: #000;
+    --svc-dark: #0d0d0d;
+    --svc-grey: #1b1b1b;
+    --svc-card: #171717;
+    --svc-line: rgba(255, 255, 255, 0.12);
+    --svc-text-soft: rgba(255, 255, 255, 0.7);
+    --svc-pad-x: clamp(20px, 6vw, 120px);
+    --svc-pad-y: clamp(70px, 9vw, 120px);
+}
+
+/* ---------- shared ---------- */
+.svc-section {
+    background: var(--svc-dark);
+    color: #fff;
+    padding: var(--svc-pad-y) 0;
+    font-family: "Outfit", sans-serif;
+}
+
+.svc-section .container {
+    max-width: 1260px;
+}
+
+.svc-section h1,
+.svc-section h2,
+.svc-section h3 {
+    color: #fff;
+    margin: 0;
+}
+
+.svc-section p {
+    margin: 0;
+}
+
+.svc-section ul,
+.svc-section ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.svc-title {
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 200;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+
+.svc-title strong {
+    font-weight: 600;
+}
+
+.svc-title-sm {
+    font-size: clamp(34px, 4.4vw, 56px);
+}
+
+.svc-accent {
+    color: var(--svc-accent);
+}
+
+.svc-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--svc-text-soft);
+}
+
+.svc-eyebrow {
+    margin-bottom: 28px !important;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--svc-accent);
+}
+
+.svc-num {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* buttons */
+.svc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 30px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.svc-btn svg,
+.svc-link svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 0.3s ease;
+}
+
+.svc-btn:hover svg,
+.svc-link:hover svg {
+    transform: translateX(4px);
+}
+
+.svc-btn-lime {
+    background: var(--svc-accent);
+    color: #000;
+}
+
+.svc-btn-lime:hover {
+    transform: translateY(-2px);
+    color: #000;
+}
+
+.svc-btn-outline {
+    border: 1px solid #000;
+    color: #000;
+}
+
+.svc-btn-outline:hover {
+    background: #000;
+    color: #fff;
+}
+
+.svc-btn:focus-visible,
+.svc-link:focus-visible {
+    outline: 2px solid var(--svc-accent);
+    outline-offset: 3px;
+}
+
+/* ---------- intro ---------- */
+.svc-intro-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.svc-intro .svc-title {
+    flex: 1 1 520px;
+}
+
+.svc-intro .svc-lead {
+    flex: 1 1 360px;
+}
+.svc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    align-self: flex-start;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+}
+
+.svc-link:hover {
+    color: var(--svc-accent);
+}
+/* ---------- call to action ---------- */
+.svc-cta {
+    background: var(--svc-black);
+    text-align: center;
+}
+
+.svc-cta-title {
+    margin-bottom: 18px !important;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 200 !important;
+    line-height: 1.05;
+}
+
+.svc-cta-title strong {
+    font-weight: 600;
+}
+
+.svc-cta .svc-lead {
+    max-width: 520px;
+    margin: 0 auto 36px;
+}
+
+.svc-btn-glow {
+    min-height: 56px;
+    padding: 0 34px;
+    font-size: 14px;
+    box-shadow: 0 10px 40px rgba(216, 255, 54, 0.35);
+}
+
+.svc-btn-glow:hover {
+    box-shadow: 0 14px 50px rgba(216, 255, 54, 0.5);
+}
+
+/* ---------- footer (components/footer.html) ----------
+   Same as the home page: grey footer with readable white text, the wave sits on the black section above. */
+footer {
+    --footer-bg: #1f1f1f;
+}
+
+footer .grax_tm_copyright {
+    background-color: var(--footer-bg) !important;
+}
+
+footer .home_wave {
+    background-color: var(--svc-black);
+}
+
+footer .home_wave #wave_img {
+    fill: #1f1f1f !important;
+}
+
+footer .footer-text,
+footer .mil-footer-menu ul li a,
+footer .mil-social-icons li a {
+    color: #fff !important;
+}
+
+footer .footer-text-soft {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+footer .mil-footer-menu ul li a:hover,
+footer .mil-footer-menu ul li.mil-active a,
+footer .mil-footer-legal a:hover {
+    color: var(--svc-accent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-btn,
+    .svc-btn svg,
+    .svc-link svg {
+        transition: none;
+    }
+}

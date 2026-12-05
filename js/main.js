@@ -9,84 +9,90 @@ p.s. I am available for Freelance hire (UI design, web development). email: mill
 
 ------------------------------------------- */
 
-// $(function () {
-//     $("#headerPlaceholder").load("./components/header.html");
-// });
-
 $(function () {
 
     "use strict";
 
-    /***************************
-
-    swup
-
-    ***************************/
-    // const options = {
-    //     containers: ['#swupMain', '#swupMenu'],
-    //     animateHistoryBrowsing: true,
-    //     linkSelector: 'a:not([data-no-swup])',
-    //     animationSelector: '[class="mil-main-transition"]'
-    // };
-    // const swup = new Swup(options);
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
     /***************************
 
-    register gsap plugins
+    menu (delegated, so it works for the injected header and for pages with inline menus)
 
     ***************************/
 
-    $('.mil-menu-btn').on("click", function () {
-        console.log("button clicked");
+    $(document).on("click", ".mil-menu-btn", function () {
         $('.mil-menu-btn').toggleClass('mil-active');
         $('.mil-menu').toggleClass('mil-active');
         $('.mil-menu-frame').toggleClass('mil-active');
     });
 
-    $('.mil-has-children a').on('click', function () {
+    $(document).on("click", ".mil-has-children a", function () {
         $('.mil-has-children ul').removeClass('mil-active');
         $('.mil-has-children a').removeClass('mil-active');
         $(this).toggleClass('mil-active');
         $(this).next().toggleClass('mil-active');
     });
 
+    /***************************
+
+    shared header (components/header.html)
+
+    ***************************/
+
     $("#headerPlaceholder").load("./components/header.html", function () {
-        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-
-    $('.mil-menu-btn').on("click", function () {
-        console.log("button clicked");
-        $('.mil-menu-btn').toggleClass('mil-active');
-        $('.mil-menu').toggleClass('mil-active');
-        $('.mil-menu-frame').toggleClass('mil-active');
-    });
-
-        $('.mil-has-children a').on('click', function () {
-            $('.mil-has-children ul').removeClass('mil-active');
-            $('.mil-has-children a').removeClass('mil-active');
-            $(this).toggleClass('mil-active');
-            $(this).next().toggleClass('mil-active');
-        });
-
-        const currentPage = window.location.pathname.split("/").pop();
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
         const mainMenuItems = document.querySelectorAll(".mil-main-menu > ul > li");
 
         mainMenuItems.forEach(mainItem => {
             const mainLink = mainItem.querySelector("a");
             const subLinks = mainItem.querySelectorAll("ul li a");
-
-            let isActive = false;
-
-            subLinks.forEach(subLink => {
-                if (subLink.getAttribute("href") === currentPage) {
-                    isActive = true;
-                }
-            });
+            const isActive = Array.from(subLinks).some(link => link.getAttribute("href") === currentPage);
 
             if (isActive || mainLink.getAttribute("href") === currentPage) {
                 mainItem.classList.add("mil-active");
             }
         });
+
+        // these ran on document-ready before the header existed, so do them now
+        $(".mil-arrow").first().clone().appendTo("#headerPlaceholder .mil-arrow-place");
+        $(".mil-main-menu > ul > li.mil-active > a").first().clone().appendTo("#headerPlaceholder .mil-current-page");
     });
+
+    /***************************
+
+    shared footer (components/footer.html)
+    <div id="footerPlaceholder" data-wave="home_wave"></div>  (data-wave is optional, default my_wave)
+
+    ***************************/
+
+    const footerPlaceholder = document.getElementById("footerPlaceholder");
+
+    if (footerPlaceholder) {
+        $(footerPlaceholder).load("./components/footer.html", function () {
+            const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+            const wave = footerPlaceholder.querySelector("[data-footer-wave]");
+            if (wave && footerPlaceholder.dataset.wave) {
+                wave.className = footerPlaceholder.dataset.wave;
+            }
+
+            footerPlaceholder.querySelectorAll(".mil-footer-menu li").forEach(item => {
+                if (item.querySelector("a").getAttribute("href") === currentPage) {
+                    item.classList.add("mil-active");
+                }
+            });
+
+            const year = footerPlaceholder.querySelector("[data-footer-year]");
+            if (year) year.textContent = new Date().getFullYear();
+
+            animateUp(footerPlaceholder);
+            ScrollTrigger.refresh();
+
+            // the window 'load' handler starts the wave; if load already happened, start it here
+            if (document.readyState === "complete") updateWaveFill();
+        });
+    }
 
     /***************************
 
@@ -100,85 +106,16 @@ $(function () {
 
     /***************************
 
-    preloader
-    
-    ***************************/
-
-    // var timeline = gsap.timeline();
-
-    // timeline.to(".mil-preloader-animation", {
-    //     opacity: 1,
-    // });
-
-    // timeline.fromTo(
-    //     ".mil-animation-1 .mil-h3", {
-    //         y: "30px",
-    //         opacity: 0
-    //     }, {
-    //         y: "0px",
-    //         opacity: 1,
-    //         stagger: 0.4
-    //     },
-    // );
-
-    // timeline.to(".mil-animation-1 .mil-h3", {
-    //     opacity: 0,
-    //     y: '-30',
-    // }, "+=.3");
-
-    // timeline.fromTo(".mil-reveal-box", 0.1, {
-    //     opacity: 0,
-    // }, {
-    //     opacity: 1,
-    //     x: '-30',
-    // });
-
-    // timeline.to(".mil-reveal-box", 0.45, {
-    //     width: "100%",
-    //     x: 0,
-    // }, "+=.1");
-    // timeline.to(".mil-reveal-box", {
-    //     right: "0"
-    // });
-    // timeline.to(".mil-reveal-box", 0.3, {
-    //     width: "0%"
-    // });
-    // timeline.fromTo(".mil-animation-2 .mil-h3", {
-    //     opacity: 0,
-    // }, {
-    //     opacity: 1,
-    // }, "-=.5");
-    // timeline.to(".mil-animation-2 .mil-h3", 0.6, {
-    //     opacity: 0,
-    //     y: '-30'
-    // }, "+=.5");
-    // timeline.to(".mil-preloader", 0.8, {
-    //     opacity: 0,
-    //     ease: 'sine',
-    // }, "+=.2");
-    // timeline.fromTo(".mil-up", 0.8, {
-    //     opacity: 0,
-    //     y: 40,
-    //     scale: .98,
-    //     ease: 'sine',
-
-    // }, {
-    //     y: 0,
-    //     opacity: 1,
-    //     scale: 1,
-    //     onComplete: function () {
-    //         $('.mil-preloader').addClass("mil-hidden");
-    //     },
-    // }, "-=1");
-    /***************************
-
     anchor scroll
 
     ***************************/
     $(document).on('click', 'a[href^="#"]', function (event) {
         event.preventDefault();
 
-        var target = $($.attr(this, 'href'));
+        // "#", "#." (menu toggles) and other non-selectors: nothing to scroll to
+        var target;
+        try { target = $($.attr(this, 'href')); } catch (e) { return; }
+        if (!target.length) return;
         var offset = 0;
 
         if ($(window).width() < 1200) {
@@ -198,7 +135,6 @@ $(function () {
         $(".mil-arrow").clone().appendTo(".mil-arrow-place");
         $(".mil-dodecahedron").clone().appendTo(".mil-animation");
         $(".mil-lines").clone().appendTo(".mil-lines-place");
-        $(".mil-main-menu ul li.mil-active > a").clone().appendTo(".mil-current-page");
     });
     /***************************
 
@@ -445,26 +381,29 @@ $(function () {
 
     ***************************/
 
-    const appearance = document.querySelectorAll(".mil-up");
+    // fade-up on scroll for every .mil-up inside root (also used for the injected footer)
+    function animateUp(root) {
+        root.querySelectorAll(".mil-up").forEach((section) => {
+            gsap.fromTo(section, {
+                opacity: 0,
+                y: 40,
+                scale: .98,
+                ease: 'sine',
 
-    appearance.forEach((section) => {
-        gsap.fromTo(section, {
-            opacity: 0,
-            y: 40,
-            scale: .98,
-            ease: 'sine',
-
-        }, {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: .4,
-            scrollTrigger: {
-                trigger: section,
-                toggleActions: 'play none none reverse',
-            }
+            }, {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: .4,
+                scrollTrigger: {
+                    trigger: section,
+                    toggleActions: 'play none none reverse',
+                }
+            });
         });
-    });
+    }
+
+    animateUp(document);
 
     const scaleImage = document.querySelectorAll(".mil-scale");
 
@@ -529,447 +468,8 @@ $(function () {
     fancybox
 
     ***************************/
-    $('[data-fancybox="gallery"]').fancybox({
-        buttons: [
-            "slideShow",
-            "zoom",
-            "fullScreen",
-            "close"
-        ],
-        loop: false,
-        protect: true
-    });
-    $.fancybox.defaults.hash = false;
-    /***************************
-
-    reviews slider
-
-    ***************************/
-
-    var menu = ['<div class="mil-custom-dot mil-slide-1"></div>', '<div class="mil-custom-dot mil-slide-2"></div>', '<div class="mil-custom-dot mil-slide-3"></div>', '<div class="mil-custom-dot mil-slide-4"></div>', '<div class="mil-custom-dot mil-slide-5"></div>', '<div class="mil-custom-dot mil-slide-6"></div>', '<div class="mil-custom-dot mil-slide-7"></div>']
-    var mySwiper = new Swiper('.mil-reviews-slider', {
-        // If we need pagination
-        pagination: {
-            el: '.mil-revi-pagination',
-            clickable: true,
-            renderBullet: function (index, className) {
-                return '<span class="' + className + '">' + (menu[index]) + '</span>';
-            },
-        },
-        speed: 800,
-        effect: 'fade',
-        parallax: true,
-        navigation: {
-            nextEl: '.mil-revi-next',
-            prevEl: '.mil-revi-prev',
-        },
-    })
-
-    /***************************
-
-    infinite slider
-
-    ***************************/
-    var swiper = new Swiper('.mil-infinite-show', {
-        slidesPerView: 2,
-        spaceBetween: 30,
-        speed: 5000,
-        autoplay: true,
-        autoplay: {
-            delay: 0,
-        },
-        loop: true,
-        freeMode: true,
-        breakpoints: {
-            992: {
-                slidesPerView: 4,
-            },
-        },
-    });
-
-    /***************************
-
-    portfolio slider
-
-    ***************************/
-    var swiper = new Swiper('.mil-portfolio-slider', {
-        slidesPerView: 1,
-        spaceBetween: 0,
-        speed: 800,
-        parallax: true,
-        mousewheel: {
-            enable: true
-        },
-        navigation: {
-            nextEl: '.mil-portfolio-next',
-            prevEl: '.mil-portfolio-prev',
-        },
-        pagination: {
-            el: '.swiper-portfolio-pagination',
-            type: 'fraction',
-        },
-    });
-    /***************************
-
-    1 item slider
-
-    ***************************/
-    var swiper = new Swiper('.mil-1-slider', {
-        slidesPerView: 1,
-        spaceBetween: 30,
-        speed: 800,
-        parallax: true,
-        navigation: {
-            nextEl: '.mil-portfolio-next',
-            prevEl: '.mil-portfolio-prev',
-        },
-        pagination: {
-            el: '.swiper-portfolio-pagination',
-            type: 'fraction',
-        },
-    });
-    /***************************
-
-    2 item slider
-
-    ***************************/
-    var swiper = new Swiper('.mil-2-slider', {
-        slidesPerView: 1,
-        spaceBetween: 30,
-        speed: 800,
-        parallax: true,
-        navigation: {
-            nextEl: '.mil-portfolio-next',
-            prevEl: '.mil-portfolio-prev',
-        },
-        pagination: {
-            el: '.swiper-portfolio-pagination',
-            type: 'fraction',
-        },
-        breakpoints: {
-            992: {
-                slidesPerView: 2,
-            },
-        },
-    });
-
-    /*----------------------------------------------------------
-    ------------------------------------------------------------
-
-    REINIT
-
-    ------------------------------------------------------------
-    ----------------------------------------------------------*/
-    document.addEventListener("swup:contentReplaced", function () {
-
-        $('html, body').animate({
-            scrollTop: 0,
-        }, 0);
-
-        gsap.to('.mil-progress', {
-            height: 0,
-            ease: 'sine',
-            onComplete: () => {
-                ScrollTrigger.refresh()
-            },
-        });
-        /***************************
-
-         menu
-
-        ***************************/
-        $('.mil-menu-btn').removeClass('mil-active');
-        $('.mil-menu').removeClass('mil-active');
-        $('.mil-menu-frame').removeClass('mil-active');
-        /***************************
-
-        append
-
-        ***************************/
-        $(document).ready(function () {
-            $(".mil-arrow-place .mil-arrow, .mil-animation .mil-dodecahedron, .mil-current-page a").remove();
-            $(".mil-arrow").clone().appendTo(".mil-arrow-place");
-            $(".mil-dodecahedron").clone().appendTo(".mil-animation");
-            $(".mil-lines").clone().appendTo(".mil-lines-place");
-            $(".mil-main-menu ul li.mil-active > a").clone().appendTo(".mil-current-page");
-        });
-        /***************************
-
-        accordion
-
-        ***************************/
-
-        let groups = gsap.utils.toArray(".mil-accordion-group");
-        let menus = gsap.utils.toArray(".mil-accordion-menu");
-        let menuToggles = groups.map(createAnimation);
-
-        menus.forEach((menu) => {
-            menu.addEventListener("click", () => toggleMenu(menu));
-        });
-
-        function toggleMenu(clickedMenu) {
-            menuToggles.forEach((toggleFn) => toggleFn(clickedMenu));
-        }
-
-        function createAnimation(element) {
-            let menu = element.querySelector(".mil-accordion-menu");
-            let box = element.querySelector(".mil-accordion-content");
-            let symbol = element.querySelector(".mil-symbol");
-            let minusElement = element.querySelector(".mil-minus");
-            let plusElement = element.querySelector(".mil-plus");
-
-            gsap.set(box, {
-                height: "auto",
-            });
-
-            let animation = gsap
-                .timeline()
-                .from(box, {
-                    height: 0,
-                    duration: 0.4,
-                    ease: "sine"
-                })
-                .from(minusElement, {
-                    duration: 0.4,
-                    autoAlpha: 0,
-                    ease: "none",
-                }, 0)
-                .to(plusElement, {
-                    duration: 0.4,
-                    autoAlpha: 0,
-                    ease: "none",
-                }, 0)
-                .to(symbol, {
-                    background: accent,
-                    ease: "none",
-                }, 0)
-                .reverse();
-
-            return function (clickedMenu) {
-                if (clickedMenu === menu) {
-                    animation.reversed(!animation.reversed());
-                } else {
-                    animation.reverse();
-                }
-            };
-        }
-
-        /***************************
-
-        cursor
-
-        ***************************/
-
-        $('.mil-drag, .mil-more, .mil-choose').mouseover(function () {
-            gsap.to($(cursor), .2, {
-                width: 90,
-                height: 90,
-                opacity: 1,
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-drag, .mil-more, .mil-choose').mouseleave(function () {
-            gsap.to($(cursor), .2, {
-                width: 20,
-                height: 20,
-                opacity: .1,
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-accent-cursor').mouseover(function () {
-            gsap.to($(cursor), .2, {
-                background: accent,
-                ease: 'sine',
-            });
-            $(cursor).addClass('mil-accent');
-        });
-
-        $('.mil-accent-cursor').mouseleave(function () {
-            gsap.to($(cursor), .2, {
-                background: dark,
-                ease: 'sine',
-            });
-            $(cursor).removeClass('mil-accent');
-        });
-
-        $('.mil-drag').mouseover(function () {
-            gsap.to($('.mil-ball .mil-icon-1'), .2, {
-                scale: '1',
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-drag').mouseleave(function () {
-            gsap.to($('.mil-ball .mil-icon-1'), .2, {
-                scale: '0',
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-more').mouseover(function () {
-            gsap.to($('.mil-ball .mil-more-text'), .2, {
-                scale: '1',
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-more').mouseleave(function () {
-            gsap.to($('.mil-ball .mil-more-text'), .2, {
-                scale: '0',
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-choose').mouseover(function () {
-            gsap.to($('.mil-ball .mil-choose-text'), .2, {
-                scale: '1',
-                ease: 'sine',
-            });
-        });
-
-        $('.mil-choose').mouseleave(function () {
-            gsap.to($('.mil-ball .mil-choose-text'), .2, {
-                scale: '0',
-                ease: 'sine',
-            });
-        });
-
-        $('a:not(".mil-choose , .mil-more , .mil-drag , .mil-accent-cursor"), input , textarea, .mil-accordion-menu').mouseover(function () {
-            gsap.to($(cursor), .2, {
-                scale: 0,
-                ease: 'sine',
-            });
-            gsap.to($('.mil-ball svg'), .2, {
-                scale: 0,
-            });
-        });
-
-        $('a:not(".mil-choose , .mil-more , .mil-drag , .mil-accent-cursor"), input, textarea, .mil-accordion-menu').mouseleave(function () {
-            gsap.to($(cursor), .2, {
-                scale: 1,
-                ease: 'sine',
-            });
-
-            gsap.to($('.mil-ball svg'), .2, {
-                scale: 1,
-            });
-        });
-
-        $('body').mousedown(function () {
-            gsap.to($(cursor), .2, {
-                scale: .1,
-                ease: 'sine',
-            });
-        });
-        $('body').mouseup(function () {
-            gsap.to($(cursor), .2, {
-                scale: 1,
-                ease: 'sine',
-            });
-        });
-        /***************************
-
-        main menu
-
-        ***************************/
-        $('.mil-has-children a').on('click', function () {
-            $('.mil-has-children ul').removeClass('mil-active');
-            $('.mil-has-children a').removeClass('mil-active');
-            $(this).toggleClass('mil-active');
-            $(this).next().toggleClass('mil-active');
-        });
-        /***************************
-
-        scroll animations
-
-        ***************************/
-
-        const appearance = document.querySelectorAll(".mil-up");
-
-        appearance.forEach((section) => {
-            gsap.fromTo(section, {
-                opacity: 0,
-                y: 40,
-                scale: .98,
-                ease: 'sine',
-
-            }, {
-                y: 0,
-                opacity: 1,
-                scale: 1,
-                duration: .4,
-                scrollTrigger: {
-                    trigger: section,
-                    toggleActions: 'play none none reverse',
-                }
-            });
-        });
-
-        const scaleImage = document.querySelectorAll(".mil-scale");
-
-        scaleImage.forEach((section) => {
-            var value1 = $(section).data("value-1");
-            var value2 = $(section).data("value-2");
-            gsap.fromTo(section, {
-                ease: 'sine',
-                scale: value1,
-
-            }, {
-                scale: value2,
-                scrollTrigger: {
-                    trigger: section,
-                    scrub: true,
-                    toggleActions: 'play none none reverse',
-                }
-            });
-        });
-
-        const parallaxImage = document.querySelectorAll(".mil-parallax");
-
-
-        if ($(window).width() > 960) {
-            parallaxImage.forEach((section) => {
-                var value1 = $(section).data("value-1");
-                var value2 = $(section).data("value-2");
-                gsap.fromTo(section, {
-                    ease: 'sine',
-                    y: value1,
-
-                }, {
-                    y: value2,
-                    scrollTrigger: {
-                        trigger: section,
-                        scrub: true,
-                        toggleActions: 'play none none reverse',
-                    }
-                });
-            });
-        }
-
-        const rotate = document.querySelectorAll(".mil-rotate");
-
-        rotate.forEach((section) => {
-            var value = $(section).data("value");
-            gsap.fromTo(section, {
-                ease: 'sine',
-                rotate: 0,
-
-            }, {
-                rotate: value,
-                scrollTrigger: {
-                    trigger: section,
-                    scrub: true,
-                    toggleActions: 'play none none reverse',
-                }
-            });
-        });
-        /***************************
-
-        fancybox
-
-        ***************************/
+    // only on pages that load fancybox.min.js
+    if ($.fn.fancybox) {
         $('[data-fancybox="gallery"]').fancybox({
             buttons: [
                 "slideShow",
@@ -981,6 +481,9 @@ $(function () {
             protect: true
         });
         $.fancybox.defaults.hash = false;
+    }
+    // sliders: only on pages that load swiper.min.js
+    if (typeof Swiper !== 'undefined') {
         /***************************
 
         reviews slider
@@ -1093,8 +596,7 @@ $(function () {
                 },
             },
         });
-
-    });
+    }
 
     function grax_tm_wavefy(color) {
         "use strict";
@@ -1109,6 +611,8 @@ $(function () {
     }
 
     function updateWaveFill() {
+        if (!document.getElementById('wave_img')) return; // footer not loaded yet / page without wave
+
         const theme = document.documentElement.getAttribute('data-theme');
         const currentUrl = window.location.href;
     
@@ -1177,62 +681,20 @@ $(function () {
 
 
 // ===============================LOADING LOADER===================================================
-//Hide Loading Box (Preloader)
-// function handlePreloader() {
-// 	if ($('.loader-wrap').length) {
-// 		$('.loader-wrap').delay(300).fadeOut(300);
-// 	}
-// }
-
-// if ($('.preloader-close').length) {
-// 	$('.preloader-close').on('click', function () {
-// 		$('.loader-wrap').delay(300).fadeOut(300);
-// 	})
-// }
-// //Update Header Style and Scroll to Top
-// function headerStyle() {
-// 	if($('.main-header').length){
-// 		var windowpos = $(window).scrollTop();
-// 		var siteHeader = $('.main-header');
-// 		var scrollLink = $('.scroll-to-top');
-
-// 		var HeaderHight = $('.main-header').height();
-// 		if (windowpos >= HeaderHight) {
-// 			siteHeader.addClass('fixed-header');
-// 			scrollLink.fadeIn(300);
-// 		} else {
-// 			siteHeader.removeClass('fixed-header');
-// 			scrollLink.fadeOut(300);
-// 		}
-
-// 	}
-// }
-
-// $(window).on('load', function() {
-// 	handlePreloader();
-// });	
-
-console.log("dom is loaded");
 
 
+
+// fade the preloader out after 2s, hide it after 3s
 document.addEventListener('DOMContentLoaded', function () {
     const preloader = document.querySelector('#handle-preloader');
+    if (!preloader) return;
 
-    // Apply a smooth fade-out transition (5 seconds)
     setTimeout(() => {
         preloader.style.transition = "opacity 1s ease-out";
         preloader.style.opacity = 0;
     }, 2000);
 
-
-    // After the fade-out is complete (5 seconds), hide it and remove the preloader from the DOM
-    setTimeout(function () {
-        preloader.style.display = "none";  // Change display to none after the fade-out completes
-    }, 3000);  // Wait 5 seconds for the fade-out effect to complete (same as the transition duration)
+    setTimeout(() => {
+        preloader.style.display = "none";
+    }, 3000);
 });
-
-
-
-
-
-
